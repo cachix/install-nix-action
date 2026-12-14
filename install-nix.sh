@@ -101,9 +101,9 @@ echo "installer options: ${installer_options[*]}"
 
 # There is --retry-on-errors, but only newer curl versions support that
 curl_retries=5
-nix_version=2.36.0
+nix_version=2.36.1
 # Updated together with nix_version by .github/workflows/update-nix.yml
-nix_install_sha256=8388dfd4d3c3a0c2dc79f764d453eafcc244255f47c93c1958f4775af22f0353
+nix_install_sha256=70747cfedea7aa9306e0aed7344736d95602c7c85578a2d4b5f23e9a3f1bcd36
 
 # tr instead of ${var,,}: macOS ships bash 3.2
 install_sha256=$(tr -d '[:space:]' <<<"${INPUT_INSTALL_SHA256:-}" | tr '[:upper:]' '[:lower:]')
