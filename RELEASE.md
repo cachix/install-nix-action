@@ -16,29 +16,49 @@ Draft [a new release on GitHub](https://github.com/cachix/install-nix-action/rel
 #### Update the major tag
 
 The major tag, like `v32`, allows downstream users to opt-in to automatic non-breaking updates.
+It should always point to the latest release of that major version.
 
 This process follows GitHub's own guidelines:
 https://github.com/actions/toolkit/blob/main/docs/action-versioning.md
 
-##### Fetch the latest tags
+##### After a major release
+
+Create a new major tag and push it. Do not create a GitHub release for it.
+For example, after publishing `v33.0.0`:
+
+With git:
 
 ```
-git pull --tags --force
+git fetch --tags --force
+git tag v33 v33.0.0
+git push origin v33
 ```
 
-##### Move the tag
+With jj:
 
 ```
-git tag -fa v32
+jj git fetch
+jj tag set v33 -r v33.0.0
+jj git push --tag v33
 ```
+
+##### After a minor or patch release
+
+Move the existing major tag and push it. Do not create a GitHub release for it.
+For example, after publishing `v32.1.1`:
+
+With git:
+
 ```
+git fetch --tags --force
+git tag -f v32 v32.1.1
 git push origin v32 --force
 ```
 
-#### Update the release notes for the major tag
+With jj:
 
-Find the release on GitHub: https://github.com/cachix/install-nix-action/releases
-
-Edit the release and click `Generate release notes`.
-Edit the formatting and publish.
-
+```
+jj git fetch
+jj tag set --allow-move v32 -r v32.1.1
+jj git push --tag v32
+```
