@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export_nix_path() {
+  if [[ -n "${INPUT_NIX_PATH:-}" ]]; then
+    echo "NIX_PATH=${INPUT_NIX_PATH}" >>"$GITHUB_ENV"
+  fi
+}
+
 if nix_path="$(type -p nix)"; then
   echo "Aborting: Nix is already installed at ${nix_path}"
+  export_nix_path
   exit
 fi
 
@@ -157,9 +164,7 @@ sh "$workdir/install" "${installer_options[@]}"
 echo "::debug::Nix installed, setting up environment"
 
 # Export the path to Nix
-if [[ -n "${INPUT_NIX_PATH:-}" ]]; then
-  echo "NIX_PATH=${INPUT_NIX_PATH}" >>"$GITHUB_ENV"
-fi
+export_nix_path
 
 # Set temporary directory if not already set
 # Fixes https://github.com/cachix/install-nix-action/issues/197

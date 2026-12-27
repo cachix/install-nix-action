@@ -52,6 +52,18 @@ jobs:
         nix_path: ${{ env.nixpkgs_channel }}
     - run: test $NIX_PATH == '${{ env.nixpkgs_channel }}'
     - run: nix-build tests/test-build.nix
+    - name: Set a new nix_path with Nix already installed
+      uses: ./
+      with:
+        nix_path: repo=${{ github.workspace }}
+    - name: Test the new NIX_PATH
+      run: |
+        test "$NIX_PATH" = "repo=$GITHUB_WORKSPACE"
+        test "$(nix-instantiate --find-file repo)" -ef "$GITHUB_WORKSPACE"
+    - name: Use preinstalled Nix without nix_path
+      uses: ./
+    - name: Test that NIX_PATH is preserved
+      run: test "$NIX_PATH" = "repo=$GITHUB_WORKSPACE"
 
   extra-nix-config:
     runs-on: ${{ inputs.runs-on }}
